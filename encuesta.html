@@ -1,0 +1,565 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Encuesta de satisfacción | Misión: Vida Adulta</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --fondo: #101126;
+      --panel: #1c1d3c;
+      --morado: #7655db;
+      --turquesa: #36e0d0;
+      --blanco: #ffffff;
+      --gris: #c5c6d8;
+      --amarillo: #ffcf5c;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--fondo);
+      color: var(--blanco);
+      line-height: 1.6;
+    }
+
+    /* CABECERA */
+
+    header {
+      background: #101126;
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo img {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+    }
+
+    .logo h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 16px;
+      color: var(--turquesa);
+    }
+
+    .volver {
+      color: var(--turquesa);
+      font-weight: 800;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .volver:hover {
+      color: var(--amarillo);
+    }
+
+    /* CONTENIDO PRINCIPAL */
+
+    main {
+      max-width: 850px;
+      margin: auto;
+      padding: 55px 20px 80px;
+    }
+
+    .cabecera {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .etiqueta {
+      display: inline-block;
+      color: var(--turquesa);
+      border: 1px solid var(--turquesa);
+      padding: 7px 18px;
+      border-radius: 25px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .cabecera h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(25px, 5vw, 38px);
+      margin-bottom: 15px;
+    }
+
+    .cabecera p {
+      color: var(--gris);
+      max-width: 700px;
+      margin: auto;
+    }
+
+    /* PREGUNTAS */
+
+    .pregunta {
+      background: var(--panel);
+      padding: 25px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .pregunta h3 {
+      font-size: 17px;
+      margin-bottom: 17px;
+    }
+
+    .numero {
+      color: var(--turquesa);
+      margin-right: 7px;
+    }
+
+    .opcion {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 11px 0;
+      color: var(--gris);
+      cursor: pointer;
+    }
+
+    .opcion input {
+      margin-top: 5px;
+      accent-color: var(--turquesa);
+      cursor: pointer;
+    }
+
+    .pregunta textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: 13px;
+      border-radius: 9px;
+      border: 1px solid #444665;
+      background: #12132b;
+      color: white;
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px;
+      resize: vertical;
+    }
+
+    .pregunta textarea:focus {
+      outline: 2px solid var(--turquesa);
+    }
+
+    /* BOTÓN */
+
+    .boton {
+      display: inline-block;
+      width: 100%;
+      background: var(--morado);
+      color: white;
+      border: none;
+      padding: 15px 25px;
+      border-radius: 30px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 15px;
+    }
+
+    .boton:hover {
+      background: var(--turquesa);
+      color: var(--fondo);
+      transform: translateY(-2px);
+    }
+
+    /* MENSAJE DE AGRADECIMIENTO */
+
+    .agradecimiento {
+      display: none;
+      text-align: center;
+      background: var(--panel);
+      border: 1px solid var(--turquesa);
+      border-radius: 18px;
+      padding: 35px;
+      margin-top: 30px;
+    }
+
+    .agradecimiento h3 {
+      color: var(--turquesa);
+      font-family: 'Orbitron', sans-serif;
+      margin-bottom: 15px;
+    }
+
+    .agradecimiento p {
+      color: var(--gris);
+      margin-bottom: 20px;
+    }
+
+    /* PIE DE PÁGINA */
+
+    footer {
+      text-align: center;
+      background: #0b0c1d;
+      padding: 25px;
+      color: var(--gris);
+      font-size: 13px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 550px) {
+      header {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .logo h1 {
+        font-size: 13px;
+      }
+
+      .pregunta {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- CABECERA -->
+
+  <header>
+    <div class="logo">
+      <img src="logo.png" alt="Logo de Misión: Vida Adulta">
+      <h1>MISIÓN: VIDA ADULTA</h1>
+    </div>
+
+    <a href="index.html" class="volver">← Volver al inicio</a>
+  </header>
+
+  <main>
+
+    <!-- PRESENTACIÓN DE LA ENCUESTA -->
+
+    <div class="cabecera">
+      <div class="etiqueta">TU OPINIÓN CUENTA</div>
+
+      <h2>Encuesta de satisfacción</h2>
+
+      <p>
+        Queremos conocer la opinión de los centros educativos,
+        las familias y los alumnos sobre los talleres realizados,
+        comprobar si se han cumplido las expectativas y detectar
+        posibles mejoras.
+      </p>
+    </div>
+
+    <form id="formEncuesta">
+
+      <!-- PREGUNTA 1 -->
+
+      <div class="pregunta">
+        <h3>
+          <span class="numero">1.</span>
+          ¿Cómo valorarías la experiencia general de los talleres?
+        </h3>
+
+        <label class="opcion">
+          <input type="radio" name="pregunta1" value="Muy buena" required>
+          Muy buena.
+        </label>
+
+        <label class="opcion">
+          <input type="radio" name="pregunta1" value="Buena">
+          Buena.
+        </label>
+
+        <label class="opcion">
+          <input type="radio" name="pregunta1" value="Regular">
+          Regular.
+        </label>
+
+        <label class="opcion">
+          <input type="radio" name="pregunta1" value="Mala">
+          Mala.
+        </label>
+      </div>
+
+      <!-- PREGUNTA 2 -->
+
+      <div class="pregunta">
+        <h3>
+          <span class="numero">2.</span>
+          ¿Consideras que los contenidos enseñados son útiles para la vida cotidiana de los jóvenes?
+        </h3>
+
+        <label class="opcion">
+          <input type="radio" name="pregunta2" value="Muy útiles" required>
+          Muy útiles.
+        </label>
+
+        <label class="opcion">
+          <input type="radio" name="pregunta2" value="Bastante útiles">
+          Bastante útiles.
+        </label>
+
+        <label class="opcion">
+          <input type="radio" name="pregunta2" value="Poco útiles">
+          Poco útiles.
+        </label>
+
+        <label class="opcion">
+          <input type="radio" name="pregunta2" value="Nada útiles">
+          Nada útiles.
+        </label>
+      </div>
+
+      <!-- PREGUNTA 3 -->
+
+      <div class="pregunta">
+        <h3>
+          <span class="numero">3.</span>
+          ¿Las actividades, juegos y simulaciones han facilitado el aprendizaje?
+        </h3>
+
+        <label class="opcion">
+          <input type="radio" name="pregunta3" value="Mucho" required>
+          Mucho.
+        </label>
+
+        <label class="opcion">
+          <input type="radio" name="pregunta3" value="Bastante">
+          Bastante.
+        </label>
+
+        <label class="opcion">
+          <input type="radio" name="pregunta3" value="Poco">
+          Poco.
+        </label>
+
+        <label class="opcion">
+          <input type="radio" name="pregunta3" value="Nada">
+          Nada.
+        </label>
+      </div>
+
+      <!-- PREGUNTA 4 -->
+
+      <div class="pregunta">
+        <h3>
+          <span class="numero">4.</span>
+          ¿Crees que los alumnos han adquirido más autonomía para realizar pequeñas gestiones administrativas y digitales?
+        </h3>
+
+        <label class="opcion">
+          <input type="radio" name="pregunta4" value="Sí, mucho" required>
+          Sí, mucho.
+        </label>
+
+        <label class="opcion">
+          <input type="radio" name="pregunta4" value="Sí, algo">
+          Sí, algo.
+        </label>
+
+        <label class="opcion">
+          <input type="radio" name="pregunta4" value="Muy poco">
+          Muy poco.
+        </label>
+
+        <label class="opcion">
+          <input type="radio" name="pregunta4" value="No he observado cambios">
+          No he observado cambios.
+        </label>
+      </div>
+
+      <!-- PREGUNTA 5 -->
+
+      <div class="pregunta">
+        <h3>
+          <span class="numero">5.</span>
+          ¿Los talleres han cumplido las expectativas que tenías antes de contratarlos o participar en ellos?
+        </h3>
+
+        <label class="opcion">
+          <input type="radio" name="pregunta5" value="Sí, totalmente" required>
+          Sí, totalmente.
+        </label>
+
+        <label class="opcion">
+          <input type="radio" name="pregunta5" value="Sí, en gran parte">
+          Sí, en gran parte.
+        </label>
+
+        <label class="opcion">
+          <input type="radio" name="pregunta5" value="Solo en parte">
+          Solo en parte.
+        </label>
+
+        <label class="opcion">
+          <input type="radio" name="pregunta5" value="No">
+          No.
+        </label>
+      </div>
+
+      <!-- PREGUNTA 6 -->
+
+      <div class="pregunta">
+        <h3>
+          <span class="numero">6.</span>
+          ¿Cómo valorarías la atención recibida por parte de nuestro equipo?
+        </h3>
+
+        <label class="opcion">
+          <input type="radio" name="pregunta6" value="Muy buena" required>
+          Muy buena.
+        </label>
+
+        <label class="opcion">
+          <input type="radio" name="pregunta6" value="Buena">
+          Buena.
+        </label>
+
+        <label class="opcion">
+          <input type="radio" name="pregunta6" value="Regular">
+          Regular.
+        </label>
+
+        <label class="opcion">
+          <input type="radio" name="pregunta6" value="Mala">
+          Mala.
+        </label>
+      </div>
+
+      <!-- PREGUNTA 7 -->
+
+      <div class="pregunta">
+        <h3>
+          <span class="numero">7.</span>
+          ¿Qué actividad o contenido te ha parecido más interesante o útil?
+        </h3>
+
+        <textarea
+          name="pregunta7"
+          placeholder="Escribe tu respuesta..."
+        ></textarea>
+      </div>
+
+      <!-- PREGUNTA 8 -->
+
+      <div class="pregunta">
+        <h3>
+          <span class="numero">8.</span>
+          ¿Qué aspectos crees que podríamos mejorar?
+        </h3>
+
+        <textarea
+          name="pregunta8"
+          placeholder="Escribe tu respuesta..."
+        ></textarea>
+      </div>
+
+      <!-- PREGUNTA 9 -->
+
+      <div class="pregunta">
+        <h3>
+          <span class="numero">9.</span>
+          ¿Qué otros contenidos te gustaría que incluyéramos en futuros talleres?
+        </h3>
+
+        <textarea
+          name="pregunta9"
+          placeholder="Escribe tu respuesta..."
+        ></textarea>
+      </div>
+
+      <!-- PREGUNTA 10 -->
+
+      <div class="pregunta">
+        <h3>
+          <span class="numero">10.</span>
+          ¿Recomendarías Misión: Vida Adulta a otros centros educativos o familias?
+        </h3>
+
+        <label class="opcion">
+          <input type="radio" name="pregunta10" value="Sí" required>
+          Sí.
+        </label>
+
+        <label class="opcion">
+          <input type="radio" name="pregunta10" value="No">
+          No.
+        </label>
+
+        <label class="opcion">
+          <input type="radio" name="pregunta10" value="No estoy seguro/a">
+          No estoy seguro/a.
+        </label>
+      </div>
+
+      <button type="submit" class="boton">
+        ENVIAR ENCUESTA
+      </button>
+
+    </form>
+
+    <!-- MENSAJE FINAL -->
+
+    <div class="agradecimiento" id="agradecimiento">
+      <h3>¡Gracias por ayudarnos a mejorar!</h3>
+
+      <p>
+        En Misión: Vida Adulta valoramos tu opinión.
+        Tus respuestas nos ayudarán a seguir mejorando nuestros
+        talleres y ofrecer una formación más útil y cercana.
+      </p>
+
+      <a href="index.html" class="boton">
+        VOLVER AL INICIO
+      </a>
+    </div>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+
+  <footer>
+    <p>© 2026 Misión: Vida Adulta. Menos dudas, más autonomía.</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+    const formulario = document.getElementById("formEncuesta");
+
+    formulario.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      formulario.style.display = "none";
+
+      document.getElementById("agradecimiento").style.display = "block";
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,615 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tablero de aventuras | Misión 01</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:#101126;
+  color:white;
+  font-family:'Nunito',sans-serif;
+}
+
+header {
+  background:#171832;
+  padding:15px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:'Orbitron',sans-serif;
+  font-size:13px;
+}
+
+.logo img { width:45px;height:45px;object-fit:contain; }
+
+a { color:#36e0d0;text-decoration:none;font-weight:800; }
+
+.hero {
+  text-align:center;
+  padding:45px 6%;
+  background:linear-gradient(120deg,#211b4d,#40236a,#12485d);
+}
+
+.etiqueta {
+  color:#36e0d0;
+  font-family:'Orbitron',sans-serif;
+  font-size:12px;
+  letter-spacing:2px;
+}
+
+h1,h2,h3 { font-family:'Orbitron',sans-serif; }
+
+h1 { font-size:clamp(26px,5vw,42px); }
+
+.hero p { color:#dedcf4;line-height:1.7; }
+
+main { max-width:1100px;margin:auto;padding:35px 5%; }
+
+.progreso {
+  height:12px;
+  background:#373653;
+  border-radius:20px;
+  overflow:hidden;
+  margin:15px 0;
+}
+
+#barra {
+  width:0%;
+  height:100%;
+  background:#36e0d0;
+  transition:width .4s;
+}
+
+#textoProgreso { color:#36e0d0;font-weight:800; }
+
+.tablero {
+  position:relative;
+  margin:30px auto;
+  min-height:590px;
+  padding:30px;
+  overflow:hidden;
+  border-radius:25px;
+  border:3px solid #8b75c9;
+  background:
+    radial-gradient(circle at 15% 20%,#456d62 0 8%,transparent 9%),
+    radial-gradient(circle at 85% 75%,#315e58 0 12%,transparent 13%),
+    radial-gradient(circle at 75% 15%,#65508c 0 8%,transparent 9%),
+    linear-gradient(145deg,#244b50,#263d59 50%,#46335e);
+  box-shadow:0 12px 35px #0007;
+}
+
+.tablero:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.12;
+  background-image:
+    radial-gradient(#fff 1px,transparent 1px);
+  background-size:25px 25px;
+  pointer-events:none;
+}
+
+.tituloMapa {
+  position:relative;
+  text-align:center;
+  font-family:'Orbitron',sans-serif;
+  color:#ffe58a;
+  font-size:15px;
+  margin-bottom:25px;
+  text-shadow:0 2px 8px #000;
+}
+
+.camino {
+  position:absolute;
+  inset:70px 8% 35px;
+  width:84%;
+  height:80%;
+  pointer-events:none;
+  z-index:1;
+}
+
+.camino path {
+  fill:none;
+  stroke:#f4d18b;
+  stroke-width:12;
+  stroke-linecap:round;
+  stroke-dasharray:3 15;
+}
+
+.casilla {
+  position:absolute;
+  z-index:2;
+  width:155px;
+  min-height:145px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:12px;
+  border-radius:20px;
+  border:3px solid #e8d59a;
+  background:#242344;
+  box-shadow:0 7px 0 #111126,0 10px 18px #0008;
+  transform:translate(-50%,-50%);
+}
+
+.casilla .icono { font-size:38px; }
+
+.casilla .numero {
+  font-family:'Orbitron',sans-serif;
+  color:#ffe58a;
+  font-size:11px;
+  margin:5px 0;
+}
+
+.casilla h3 {
+  font-size:11px;
+  line-height:1.5;
+  margin:4px 0 10px;
+}
+
+.casilla button {
+  background:#36e0d0;
+  color:#101126;
+  border:0;
+  border-radius:8px;
+  padding:8px 12px;
+  font-weight:900;
+  cursor:pointer;
+  font-family:'Nunito',sans-serif;
+}
+
+.casilla button:disabled {
+  background:#65657c;
+  color:#ddd;
+  cursor:not-allowed;
+}
+
+.casilla.completado {
+  border-color:#36e0d0;
+  background:#174d4c;
+}
+
+.casilla.bloqueado { opacity:.65; }
+
+#casilla1 { left:15%;top:31%; }
+#casilla2 { left:40%;top:61%; }
+#casilla3 { left:66%;top:31%; }
+#casilla4 { left:87%;top:65%; }
+
+.decoracion {
+  position:absolute;
+  z-index:0;
+  font-size:40px;
+  opacity:.9;
+}
+
+.arbol1 { left:3%;top:5%; }
+.arbol2 { right:5%;top:5%; }
+.arbol3 { left:4%;bottom:8%; }
+.arbol4 { right:4%;bottom:5%; }
+.tesoro { right:3%;top:38%;font-size:45px; }
+
+#zonaJuego {
+  display:none;
+  background:#1c1d3c;
+  padding:25px;
+  border:2px solid #8b75c9;
+  border-radius:18px;
+  margin-top:30px;
+}
+
+#zonaJuego p { color:#d5d5ed;line-height:1.7; }
+
+.pregunta {
+  background:#29294e;
+  padding:20px;
+  border-radius:12px;
+  margin-top:20px;
+}
+
+.opcion {
+  display:block;
+  background:#171832;
+  border:1px solid #555477;
+  padding:13px;
+  border-radius:9px;
+  margin:10px 0;
+  cursor:pointer;
+}
+
+.opcion input { accent-color:#36e0d0; }
+
+.boton {
+  background:#36e0d0;
+  color:#101126;
+  border:0;
+  padding:12px 18px;
+  border-radius:9px;
+  font-weight:900;
+  cursor:pointer;
+}
+
+#resultado { margin-top:15px;font-weight:800; }
+
+#premio {
+  display:none;
+  text-align:center;
+  padding:30px;
+  margin-top:30px;
+  background:linear-gradient(130deg,#40305e,#17565b);
+  border:2px solid #ffe58a;
+  border-radius:20px;
+}
+
+#premio .trofeo { font-size:65px; }
+
+footer {
+  text-align:center;
+  background:#171832;
+  padding:25px;
+  color:#ccc;
+}
+
+@media(max-width:700px) {
+  header { flex-direction:column; }
+
+  .tablero {
+    min-height:850px;
+    padding:20px;
+  }
+
+  .camino { display:none; }
+
+  .casilla {
+    width:145px;
+    min-height:145px;
+  }
+
+  #casilla1 { left:28%;top:20%; }
+  #casilla2 { left:72%;top:42%; }
+  #casilla3 { left:28%;top:64%; }
+  #casilla4 { left:72%;top:84%; }
+
+  .arbol1 { left:5%;top:4%; }
+  .arbol2 { right:5%;top:4%; }
+  .tesoro { right:3%;top:55%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <img src="e7d4f170-2545-4bdb-871f-66dc3704dc4c.png" alt="Logotipo">
+    <span>MISIÓN: VIDA ADULTA</span>
+  </div>
+  <a href="mision1.html">← Volver a la misión</a>
+</header>
+
+<section class="hero">
+  <div class="etiqueta">MISIÓN 01 · TABLERO DE AVENTURAS</div>
+  <h1>¡EL CAMINO DE LA IDENTIDAD DIGITAL!</h1>
+  <p>Recorre el tablero, supera las pruebas y llega hasta el tesoro final.</p>
+</section>
+
+<main>
+
+  <h2>Tu aventura</h2>
+  <p id="textoProgreso">0 de 4 etapas completadas</p>
+
+  <div class="progreso">
+    <div id="barra"></div>
+  </div>
+
+  <div class="tablero">
+
+    <div class="tituloMapa">MAPA DEL MUNDO DIGITAL</div>
+
+    <div class="decoracion arbol1">🌲</div>
+    <div class="decoracion arbol2">🌳</div>
+    <div class="decoracion arbol3">🌴</div>
+    <div class="decoracion arbol4">🌲</div>
+    <div class="decoracion tesoro">💎</div>
+
+    <svg class="camino" viewBox="0 0 1000 500" preserveAspectRatio="none">
+      <path d="M100,100 C180,100 180,280 350,280 S500,100 650,100 S800,350 920,350"/>
+    </svg>
+
+    <div class="casilla" id="casilla1">
+      <div class="icono">🌐</div>
+      <div class="numero">ETAPA 01</div>
+      <h3>BOSQUE DE LA IDENTIDAD</h3>
+      <button id="boton1" onclick="abrirNivel(1)">Comenzar</button>
+    </div>
+
+    <div class="casilla bloqueado" id="casilla2">
+      <div class="icono">📜</div>
+      <div class="numero">ETAPA 02</div>
+      <h3>CASTILLO DEL CERTIFICADO</h3>
+      <button id="boton2" onclick="abrirNivel(2)" disabled>🔒 Bloqueado</button>
+    </div>
+
+    <div class="casilla bloqueado" id="casilla3">
+      <div class="icono">🔑</div>
+      <div class="numero">ETAPA 03</div>
+      <h3>PUENTE DE CL@VE</h3>
+      <button id="boton3" onclick="abrirNivel(3)" disabled>🔒 Bloqueado</button>
+    </div>
+
+    <div class="casilla bloqueado" id="casilla4">
+      <div class="icono">🏆</div>
+      <div class="numero">ETAPA 04</div>
+      <h3>MONTAÑA DEL DESAFÍO</h3>
+      <button id="boton4" onclick="abrirNivel(4)" disabled>🔒 Bloqueado</button>
+    </div>
+
+  </div>
+
+  <section id="zonaJuego">
+    <div class="etiqueta" id="numeroNivel"></div>
+    <h2 id="tituloNivel"></h2>
+    <div id="explicacion"></div>
+
+    <div class="pregunta">
+      <h3 id="pregunta"></h3>
+      <div id="opciones"></div>
+
+      <button class="boton" id="comprobar" onclick="comprobarRespuesta()">
+        Comprobar respuesta
+      </button>
+
+      <div id="resultado" aria-live="polite"></div>
+
+      <button class="boton" id="siguiente" onclick="siguienteNivel()" style="display:none">
+        Continuar por el tablero →
+      </button>
+    </div>
+  </section>
+
+  <section id="premio">
+    <div class="trofeo">🏆</div>
+    <div class="etiqueta">¡AVENTURA COMPLETADA!</div>
+    <h2>¡Has encontrado el tesoro!</h2>
+    <p>Has superado todos los desafíos de Identidad Digital.</p>
+    <h2>🏅 Insignia desbloqueada</h2>
+    <p>EXPERTO EN IDENTIDAD DIGITAL</p>
+    <a href="index.html" class="boton">Volver al aula virtual</a>
+  </section>
+
+</main>
+
+<footer>
+  <strong>MISIÓN: VIDA ADULTA</strong>
+  <p>Menos dudas, más autonomía.</p>
+</footer>
+
+<script>
+const niveles = [
+  {
+    titulo:"Bosque de la identidad",
+    explicacion:"<p>La identidad digital es la información que nos representa en Internet. Puede incluir nuestros perfiles, datos y actividad en los servicios digitales.</p>",
+    pregunta:"¿Qué representa la identidad digital?",
+    opciones:[
+      "Únicamente nuestra fotografía.",
+      "La información que nos representa en Internet.",
+      "Solamente nuestra contraseña."
+    ],
+    correcta:1
+  },
+  {
+    titulo:"Castillo del certificado",
+    explicacion:"<p>El certificado digital es un documento electrónico que permite acreditar nuestra identidad para realizar gestiones por Internet.</p>",
+    pregunta:"¿Para qué sirve un certificado digital?",
+    opciones:[
+      "Para acreditar nuestra identidad electrónicamente.",
+      "Para aumentar la velocidad de Internet.",
+      "Para guardar fotografías."
+    ],
+    correcta:0
+  },
+  {
+    titulo:"Puente de Cl@ve",
+    explicacion:"<p>Cl@ve es un sistema de identificación electrónica que permite acceder a servicios de las administraciones públicas.</p>",
+    pregunta:"¿Qué es Cl@ve?",
+    opciones:[
+      "Una red social.",
+      "Un sistema de identificación electrónica.",
+      "Un programa para editar documentos."
+    ],
+    correcta:1
+  },
+  {
+    titulo:"Montaña del desafío",
+    explicacion:"<p>¡Último reto! Ya conoces las herramientas de identificación electrónica. Ahora demuestra que sabes reconocer su utilidad.</p>",
+    pregunta:"¿Qué herramientas pueden ayudarte a identificarte electrónicamente?",
+    opciones:[
+      "El certificado digital y Cl@ve.",
+      "Una aplicación de música.",
+      "Un editor de fotografías."
+    ],
+    correcta:0
+  }
+];
+
+let progreso = JSON.parse(
+  localStorage.getItem("progresoMundoMision1") ||
+  "[false,false,false,false]"
+);
+
+let nivelActual = 0;
+let respuestaComprobada = false;
+
+function guardar() {
+  localStorage.setItem("progresoMundoMision1",JSON.stringify(progreso));
+
+  const datos = JSON.parse(
+    localStorage.getItem("progresoMisiones") || "{}"
+  );
+
+  datos["1"] = progreso.every(Boolean);
+  localStorage.setItem("progresoMisiones",JSON.stringify(datos));
+}
+
+function actualizar() {
+  const total = progreso.filter(Boolean).length;
+
+  document.getElementById("textoProgreso").textContent =
+    total + " de 4 etapas completadas";
+
+  document.getElementById("barra").style.width =
+    total / 4 * 100 + "%";
+
+  for(let i=0;i<4;i++) {
+    const casilla = document.getElementById("casilla"+(i+1));
+    const boton = document.getElementById("boton"+(i+1));
+
+    casilla.classList.toggle("completado",progreso[i]);
+
+    const desbloqueado = i===0 || progreso[i-1];
+
+    casilla.classList.toggle(
+      "bloqueado",
+      !progreso[i] && !desbloqueado
+    );
+
+    boton.disabled = progreso[i] || !desbloqueado;
+
+    if(progreso[i]) {
+      boton.textContent = "✓ Completado";
+    } else if(desbloqueado) {
+      boton.textContent = "Comenzar";
+    } else {
+      boton.textContent = "🔒 Bloqueado";
+    }
+  }
+
+  document.getElementById("premio").style.display =
+    progreso.every(Boolean) ? "block" : "none";
+}
+
+function abrirNivel(numero) {
+  const indice = numero-1;
+
+  if(indice>0 && !progreso[indice-1]) return;
+  if(progreso[indice]) return;
+
+  nivelActual = indice;
+  respuestaComprobada = false;
+
+  const nivel = niveles[indice];
+
+  document.getElementById("zonaJuego").style.display = "block";
+  document.getElementById("numeroNivel").textContent =
+    "ETAPA "+numero+" · AVENTURA";
+
+  document.getElementById("tituloNivel").textContent = nivel.titulo;
+  document.getElementById("explicacion").innerHTML = nivel.explicacion;
+  document.getElementById("pregunta").textContent = nivel.pregunta;
+  document.getElementById("resultado").textContent = "";
+  document.getElementById("comprobar").style.display = "inline-block";
+  document.getElementById("siguiente").style.display = "none";
+
+  const opciones = document.getElementById("opciones");
+  opciones.innerHTML = "";
+
+  nivel.opciones.forEach((texto,indice) => {
+    const label = document.createElement("label");
+    label.className = "opcion";
+
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "respuesta";
+    radio.value = indice;
+
+    label.appendChild(radio);
+    label.appendChild(document.createTextNode(" "+texto));
+    opciones.appendChild(label);
+  });
+
+  document.getElementById("zonaJuego").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+function comprobarRespuesta() {
+  if(respuestaComprobada) return;
+
+  const seleccion = document.querySelector(
+    'input[name="respuesta"]:checked'
+  );
+
+  const resultado = document.getElementById("resultado");
+
+  if(!seleccion) {
+    resultado.textContent = "Selecciona una respuesta.";
+    resultado.style.color = "#ffe58a";
+    return;
+  }
+
+  if(Number(seleccion.value) === niveles[nivelActual].correcta) {
+    respuestaComprobada = true;
+    progreso[nivelActual] = true;
+
+    guardar();
+    actualizar();
+
+    resultado.textContent = "¡Correcto! Has superado esta etapa.";
+    resultado.style.color = "#36e0d0";
+
+    document.querySelectorAll('input[name="respuesta"]').forEach(r => {
+      r.disabled = true;
+    });
+
+    document.getElementById("comprobar").style.display = "none";
+    document.getElementById("siguiente").style.display = "inline-block";
+
+    if(nivelActual===3) {
+      document.getElementById("siguiente").textContent =
+        "¡Descubrir mi tesoro! 🏆";
+    }
+  } else {
+    resultado.textContent =
+      "No es correcto. Repasa la explicación e inténtalo de nuevo.";
+    resultado.style.color = "#ff9999";
+  }
+}
+
+function siguienteNivel() {
+  document.getElementById("zonaJuego").style.display = "none";
+
+  if(progreso.every(Boolean)) {
+    document.getElementById("premio").scrollIntoView({
+      behavior:"smooth"
+    });
+    return;
+  }
+
+  const siguiente = progreso.findIndex((hecho,i) =>
+    !hecho && (i===0 || progreso[i-1])
+  );
+
+  if(siguiente!==-1) abrirNivel(siguiente+1);
+}
+
+actualizar();
+</script>
+
+</body>
+</html>

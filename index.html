@@ -1,0 +1,919 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Misión: Vida Adulta. Aprende a desenvolverte en el mundo adulto mediante talleres, juegos y retos.">
+  <title>Misión: Vida Adulta</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --fondo: #101126;
+      --panel: #1c1d3c;
+      --morado: #7655db;
+      --turquesa: #36e0d0;
+      --blanco: #ffffff;
+      --gris: #c5c6d8;
+      --amarillo: #ffcf5c;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--fondo);
+      color: var(--blanco);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      width: 100%;
+      background: rgba(16, 17, 38, 0.96);
+      padding: 15px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo img {
+      width: 55px;
+      height: 55px;
+      object-fit: contain;
+    }
+
+    .logo h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 17px;
+      color: var(--turquesa);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    nav a {
+      font-size: 14px;
+      font-weight: 800;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--turquesa);
+    }
+
+    .boton {
+      display: inline-block;
+      background: var(--morado);
+      color: white;
+      border: none;
+      padding: 13px 25px;
+      border-radius: 30px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: 0.3s;
+      text-align: center;
+    }
+
+    .boton:hover {
+      background: var(--turquesa);
+      color: var(--fondo);
+      transform: translateY(-3px);
+    }
+
+    /* PRESENTACIÓN PRINCIPAL */
+
+    .hero {
+      min-height: 580px;
+      padding: 100px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background:
+        radial-gradient(circle at top right, rgba(118,85,219,0.3), transparent 35%),
+        radial-gradient(circle at bottom left, rgba(54,224,208,0.13), transparent 35%),
+        var(--fondo);
+    }
+
+    .hero-contenido {
+      max-width: 850px;
+    }
+
+    .etiqueta {
+      display: inline-block;
+      color: var(--turquesa);
+      border: 1px solid var(--turquesa);
+      padding: 7px 18px;
+      border-radius: 25px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin-bottom: 22px;
+    }
+
+    .hero h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(32px, 6vw, 58px);
+      line-height: 1.2;
+      margin-bottom: 25px;
+    }
+
+    .hero h2 span {
+      color: var(--turquesa);
+    }
+
+    .hero p {
+      color: var(--gris);
+      font-size: 19px;
+      max-width: 700px;
+      margin: 0 auto 30px;
+    }
+
+    .eslogan {
+      color: var(--amarillo);
+      font-weight: 900;
+      font-size: 17px;
+      margin-bottom: 30px;
+    }
+
+    /* SECCIONES GENERALES */
+
+    section {
+      padding: 75px 8%;
+      scroll-margin-top: 90px;
+    }
+
+    .titulo-seccion {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .titulo-seccion h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(25px, 4vw, 35px);
+      margin-bottom: 12px;
+    }
+
+    .titulo-seccion p {
+      color: var(--gris);
+      max-width: 700px;
+      margin: auto;
+    }
+
+    /* MISIONES */
+
+    #misiones {
+      background: #151630;
+    }
+
+    .progreso-contenedor {
+      max-width: 750px;
+      margin: 0 auto 40px;
+      background: var(--panel);
+      padding: 25px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .progreso-texto {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+
+    .barra-fondo {
+      width: 100%;
+      height: 14px;
+      background: #383957;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .barra-progreso {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--morado), var(--turquesa));
+      border-radius: 20px;
+      transition: width 0.5s;
+    }
+
+    .tarjetas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+    }
+
+    .tarjeta {
+      background: var(--panel);
+      padding: 28px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: 0.3s;
+    }
+
+    .tarjeta:hover {
+      transform: translateY(-6px);
+      border-color: var(--turquesa);
+    }
+
+    .numero-mision {
+      display: inline-block;
+      background: var(--morado);
+      color: white;
+      padding: 6px 13px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+
+    .tarjeta h3 {
+      color: var(--turquesa);
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    .tarjeta p {
+      color: var(--gris);
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .tarjeta .boton {
+      font-size: 13px;
+      padding: 10px 18px;
+    }
+
+    .estado-mision {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--gris);
+      font-size: 14px;
+      margin-top: 18px;
+    }
+
+    .estado-mision input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--turquesa);
+      cursor: pointer;
+    }
+
+    /* CONÓCENOS */
+
+    #conocenos {
+      background: var(--fondo);
+    }
+
+    .conocenos-contenido {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .bloque-conocenos {
+      background: var(--panel);
+      padding: 30px;
+      border-radius: 18px;
+      border-left: 4px solid var(--turquesa);
+    }
+
+    .bloque-conocenos h3 {
+      color: var(--turquesa);
+      margin-bottom: 15px;
+      font-size: 21px;
+    }
+
+    .bloque-conocenos p {
+      color: var(--gris);
+    }
+
+    /* ATENCIÓN AL CLIENTE */
+
+    #ayuda {
+      background: #151630;
+    }
+
+    .atencion-intro {
+      text-align: center;
+      color: var(--gris);
+      max-width: 700px;
+      margin: -20px auto 40px;
+    }
+
+    .tipo-atencion {
+      background: var(--panel);
+      padding: 25px;
+      border-radius: 16px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .tipo-atencion h3 {
+      color: var(--turquesa);
+      margin-bottom: 10px;
+    }
+
+    .tipo-atencion p {
+      color: var(--gris);
+      font-size: 14px;
+    }
+
+    .formulario {
+      max-width: 650px;
+      margin: 40px auto 0;
+      background: var(--panel);
+      padding: 35px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .formulario h3 {
+      font-family: 'Orbitron', sans-serif;
+      margin-bottom: 25px;
+      text-align: center;
+      font-size: 20px;
+    }
+
+    .formulario p {
+      color: var(--gris);
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .formulario label {
+      display: block;
+      margin: 15px 0 7px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .formulario input,
+    .formulario select,
+    .formulario textarea {
+      width: 100%;
+      padding: 13px;
+      border-radius: 9px;
+      border: 1px solid #444665;
+      background: #12132b;
+      color: white;
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px;
+    }
+
+    .formulario textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .formulario input:focus,
+    .formulario select:focus,
+    .formulario textarea:focus {
+      outline: 2px solid var(--turquesa);
+    }
+
+    .formulario button {
+      width: 100%;
+      margin-top: 22px;
+    }
+
+    /* ENCUESTA */
+
+    #encuesta {
+      background: var(--fondo);
+    }
+
+    .encuesta-contenido {
+      max-width: 750px;
+      margin: auto;
+    }
+
+    .encuesta-contenido .formulario {
+      margin-top: 0;
+      text-align: center;
+    }
+
+    /* PIE DE PÁGINA */
+
+    footer {
+      background: #0b0c1d;
+      padding: 35px 8%;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    footer h3 {
+      font-family: 'Orbitron', sans-serif;
+      color: var(--turquesa);
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    footer p {
+      color: var(--gris);
+      font-size: 13px;
+    }
+
+    .footer-eslogan {
+      color: var(--amarillo);
+      font-weight: 800;
+      margin-bottom: 15px;
+    }
+
+    /* DISEÑO RESPONSIVE */
+
+    @media (max-width: 850px) {
+      header {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      nav a {
+        font-size: 13px;
+      }
+
+      .hero {
+        min-height: 480px;
+        padding: 75px 6%;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .logo h1 {
+        font-size: 14px;
+      }
+
+      .logo img {
+        width: 45px;
+        height: 45px;
+      }
+
+      nav {
+        gap: 10px;
+      }
+
+      nav a {
+        font-size: 12px;
+      }
+
+      section {
+        padding: 55px 6%;
+      }
+
+      .formulario {
+        padding: 22px;
+      }
+
+      .progreso-texto {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MENÚ PRINCIPAL -->
+
+  <header>
+    <div class="logo">
+      <img src="e7d4f170-2545-4bdb-871f-66dc3704dc4c.png" alt="Logo de Misión: Vida Adulta">
+      <h1>MISIÓN: VIDA ADULTA</h1>
+    </div>
+
+    <nav>
+      <a href="#misiones">Misiones</a>
+      <a href="#conocenos">Conócenos</a>
+      <a href="#ayuda">Atención al cliente</a>
+      <a href="encuesta.html">Encuesta</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- PRESENTACIÓN -->
+
+    <section class="hero">
+      <div class="hero-contenido">
+        <div class="etiqueta">TU AVENTURA COMIENZA AQUÍ</div>
+
+        <h2>¡Desbloquea tu <span>vida adulta!</span></h2>
+
+        <p>
+          Aprende a desenvolverte en el mundo adulto a través de
+          talleres prácticos, juegos y retos que te prepararán
+          para situaciones de la vida real.
+        </p>
+
+        <div class="eslogan">Menos dudas, más autonomía</div>
+
+        <a href="#misiones" class="boton">EXPLORAR MISIONES</a>
+      </div>
+    </section>
+
+    <!-- MISIONES -->
+
+    <section id="misiones">
+      <div class="titulo-seccion">
+        <div class="etiqueta">ELIGE TU CAMINO</div>
+        <h2>Tus misiones</h2>
+        <p>
+          Cada misión te ayudará a desarrollar habilidades
+          necesarias para afrontar tu futuro con autonomía.
+        </p>
+      </div>
+
+      <div class="progreso-contenedor">
+        <div class="progreso-texto">
+          <span>Tu progreso</span>
+          <span id="textoProgreso">0 de 6 misiones completadas</span>
+        </div>
+
+        <div class="barra-fondo">
+          <div class="barra-progreso" id="barraProgreso"></div>
+        </div>
+      </div>
+
+      <div class="tarjetas">
+
+        <article class="tarjeta">
+          <span class="numero-mision">MISIÓN 01</span>
+          <h3>Identidad digital</h3>
+          <p>
+            Descubre cómo identificarte en Internet, utilizar
+            el certificado digital y acceder a Cl@ve.
+          </p>
+          <a href="mision1.html" class="boton">COMENZAR MISIÓN</a>
+
+          <label class="estado-mision">
+            <input type="checkbox" class="mision-checkbox" data-mision="1">
+            Misión completada
+          </label>
+        </article>
+
+        <article class="tarjeta">
+          <span class="numero-mision">MISIÓN 02</span>
+          <h3>Tu primer empleo</h3>
+          <p>
+            Aprende a buscar trabajo, preparar tu currículum
+            y enfrentarte a una entrevista laboral.
+          </p>
+          <span class="boton">PRÓXIMAMENTE</span>
+
+          <label class="estado-mision">
+            <input type="checkbox" class="mision-checkbox" data-mision="2">
+            Misión completada
+          </label>
+        </article>
+
+        <article class="tarjeta">
+          <span class="numero-mision">MISIÓN 03</span>
+          <h3>Tu primera nómina</h3>
+          <p>
+            Descifra tu nómina, conoce los conceptos salariales
+            y entiende cuánto dinero recibes.
+          </p>
+          <span class="boton">PRÓXIMAMENTE</span>
+
+          <label class="estado-mision">
+            <input type="checkbox" class="mision-checkbox" data-mision="3">
+            Misión completada
+          </label>
+        </article>
+
+        <article class="tarjeta">
+          <span class="numero-mision">MISIÓN 04</span>
+          <h3>Vida laboral</h3>
+          <p>
+            Conoce tu vida laboral, las cotizaciones y
+            los trámites relacionados con la Seguridad Social.
+          </p>
+          <span class="boton">PRÓXIMAMENTE</span>
+
+          <label class="estado-mision">
+            <input type="checkbox" class="mision-checkbox" data-mision="4">
+            Misión completada
+          </label>
+        </article>
+
+        <article class="tarjeta">
+          <span class="numero-mision">MISIÓN 05</span>
+          <h3>El desafío de los impuestos</h3>
+          <p>
+            Descubre qué son los impuestos y conoce
+            los conceptos básicos de la declaración de la renta.
+          </p>
+          <span class="boton">PRÓXIMAMENTE</span>
+
+          <label class="estado-mision">
+            <input type="checkbox" class="mision-checkbox" data-mision="5">
+            Misión completada
+          </label>
+        </article>
+
+        <article class="tarjeta">
+          <span class="numero-mision">MISIÓN 06</span>
+          <h3>Controla tu presupuesto</h3>
+          <p>
+            Aprende a organizar tus ingresos y gastos,
+            ahorrar y gestionar tu dinero.
+          </p>
+          <span class="boton">PRÓXIMAMENTE</span>
+
+          <label class="estado-mision">
+            <input type="checkbox" class="mision-checkbox" data-mision="6">
+            Misión completada
+          </label>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- CONÓCENOS -->
+
+    <section id="conocenos">
+      <div class="titulo-seccion">
+        <div class="etiqueta">NUESTRO PROYECTO</div>
+        <h2>Conócenos</h2>
+        <p>
+          Queremos que aprender a desenvolverse en la vida adulta
+          sea una experiencia práctica, dinámica y divertida.
+        </p>
+      </div>
+
+      <div class="conocenos-contenido">
+
+        <article class="bloque-conocenos">
+          <h3>¿Quiénes somos?</h3>
+          <p>
+            Misión: Vida Adulta es un proyecto de talleres
+            extraescolares dirigido a jóvenes de ESO y Bachillerato.
+            Nuestro objetivo es acercar conocimientos útiles
+            para su futuro personal y profesional.
+          </p>
+        </article>
+
+        <article class="bloque-conocenos">
+          <h3>Nuestra misión</h3>
+          <p>
+            Queremos ayudar a los jóvenes a adquirir herramientas
+            y conocimientos para desenvolverse con mayor seguridad
+            y autonomía en situaciones cotidianas de la vida adulta.
+          </p>
+        </article>
+
+        <article class="bloque-conocenos">
+          <h3>Nuestra metodología</h3>
+          <p>
+            Transformamos el aprendizaje en una aventura mediante
+            juegos, retos, actividades y simulaciones de situaciones
+            reales. Cada taller representa una misión que permite
+            avanzar y adquirir nuevas habilidades.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ATENCIÓN AL CLIENTE -->
+
+    <section id="ayuda">
+      <div class="titulo-seccion">
+        <div class="etiqueta">ESTAMOS PARA AYUDARTE</div>
+        <h2>Atención al cliente</h2>
+      </div>
+
+      <p class="atencion-intro">
+        ¿Tienes alguna duda, sugerencia o necesitas comunicar
+        una incidencia? En Misión: Vida Adulta queremos escucharte
+        y ayudarte.
+      </p>
+
+      <div class="tarjetas">
+
+        <article class="tipo-atencion">
+          <h3>Consultas</h3>
+          <p>
+            Resolvemos tus dudas sobre nuestros talleres,
+            actividades y funcionamiento.
+          </p>
+        </article>
+
+        <article class="tipo-atencion">
+          <h3>Sugerencias</h3>
+          <p>
+            Comparte tus ideas y propuestas para ayudarnos
+            a mejorar nuestro proyecto.
+          </p>
+        </article>
+
+        <article class="tipo-atencion">
+          <h3>Reclamaciones</h3>
+          <p>
+            Comunícanos cualquier problema o incidencia
+            para que podamos atenderla.
+          </p>
+        </article>
+
+      </div>
+
+      <form class="formulario" id="formAyuda">
+        <h3>Envíanos tu solicitud</h3>
+
+        <label for="tipoSolicitud">Tipo de solicitud</label>
+        <select id="tipoSolicitud" name="tipoSolicitud" required>
+          <option value="">Selecciona una opción</option>
+          <option value="Consulta">Consulta</option>
+          <option value="Sugerencia">Sugerencia</option>
+          <option value="Reclamación">Reclamación</option>
+        </select>
+
+        <label for="nombreAyuda">Nombre</label>
+        <input
+          type="text"
+          id="nombreAyuda"
+          name="nombre"
+          placeholder="Escribe tu nombre"
+          required
+        >
+
+        <label for="emailAyuda">Correo electrónico</label>
+        <input
+          type="email"
+          id="emailAyuda"
+          name="email"
+          placeholder="Escribe tu correo electrónico"
+          required
+        >
+
+        <label for="mensajeAyuda">Mensaje</label>
+        <textarea
+          id="mensajeAyuda"
+          name="mensaje"
+          placeholder="Escribe aquí tu mensaje..."
+          required
+        ></textarea>
+
+        <button type="submit" class="boton">
+          ENVIAR SOLICITUD
+        </button>
+      </form>
+    </section>
+
+    <!-- ACCESO A LA ENCUESTA -->
+
+    <section id="encuesta">
+      <div class="titulo-seccion">
+        <div class="etiqueta">TU OPINIÓN CUENTA</div>
+        <h2>Encuesta de satisfacción</h2>
+        <p>
+          Tu opinión es importante para nosotros. Ayúdanos a conocer
+          tu experiencia y a mejorar nuestros talleres.
+        </p>
+      </div>
+
+      <div class="encuesta-contenido">
+        <div class="formulario">
+          <h3>¡Ayúdanos a mejorar!</h3>
+
+          <p>
+            Queremos conocer la opinión de los centros educativos,
+            las familias y los alumnos sobre nuestros talleres.
+          </p>
+
+          <a href="encuesta.html" class="boton">
+            REALIZAR ENCUESTA
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+
+  <footer>
+    <h3>MISIÓN: VIDA ADULTA</h3>
+    <p class="footer-eslogan">Menos dudas, más autonomía</p>
+    <p>Aprende, supera retos y prepárate para tu futuro.</p>
+    <p style="margin-top: 15px;">
+      © 2026 Misión: Vida Adulta. Todos los derechos reservados.
+    </p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+    // GUARDAR Y ACTUALIZAR EL PROGRESO DE LAS MISIONES
+
+    const casillasMisiones = document.querySelectorAll(".mision-checkbox");
+
+    function obtenerProgreso() {
+      const progreso = {};
+
+      casillasMisiones.forEach(function(casilla) {
+        progreso[casilla.dataset.mision] = casilla.checked;
+      });
+
+      return progreso;
+    }
+
+    function actualizarProgreso() {
+      const misionesCompletadas = document.querySelectorAll(
+        ".mision-checkbox:checked"
+      ).length;
+
+      const totalMisiones = casillasMisiones.length;
+      const porcentaje = (misionesCompletadas / totalMisiones) * 100;
+
+      document.getElementById("barraProgreso").style.width =
+        porcentaje + "%";
+
+      document.getElementById("textoProgreso").textContent =
+        misionesCompletadas + " de " + totalMisiones +
+        " misiones completadas";
+
+      localStorage.setItem(
+        "progresoMisiones",
+        JSON.stringify(obtenerProgreso())
+      );
+    }
+
+    function cargarProgreso() {
+      const progresoGuardado = localStorage.getItem("progresoMisiones");
+
+      if (progresoGuardado) {
+        const progreso = JSON.parse(progresoGuardado);
+
+        casillasMisiones.forEach(function(casilla) {
+          const numero = casilla.dataset.mision;
+          casilla.checked = progreso[numero] === true;
+        });
+      }
+
+      actualizarProgreso();
+    }
+
+    casillasMisiones.forEach(function(casilla) {
+      casilla.addEventListener("change", actualizarProgreso);
+    });
+
+    cargarProgreso();
+
+    // FORMULARIO DE ATENCIÓN AL CLIENTE
+
+    document.getElementById("formAyuda").addEventListener(
+      "submit",
+      function(event) {
+        event.preventDefault();
+
+        alert(
+          "Tu solicitud se ha registrado correctamente en esta demostración."
+          + "\n\nEste formulario no envía datos."
+        );
+
+        this.reset();
+      }
+    );
+  </script>
+
+</body>
+</html>
